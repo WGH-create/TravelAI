@@ -1,0 +1,16 @@
+**TravelAI 智能旅行规划 Agent｜个人项目｜2026.11–2026.12**
+技术栈：Python、FastAPI、LangGraph、Java 21、Spring Boot、Spring AI、Vue3、TypeScript、Pinia、SQLite、JWT、SSE
+
+- 基于 LangGraph 设计 **6 阶段旅行规划 Agent 工作流**：需求解析 → 景点检索 → 天气查询 → 行程生成 → 路线优化 → 回复生成；通过条件边支持 “信息不全时目的地推荐” 分支，覆盖 9 类旅行意图，输出可落库、可编辑、可导出的结构化行程。
+- 构建**景点库 + 攻略库双路 RAG**：接入 Qwen `text-embedding-v4`（1024 维），无 Key 时自动降级本地哈希嵌入；检索结果、来源与召回轨迹随响应回传并注入 Prompt，约束行程只使用召回内容，减少无依据编造。
+- 封装**景点检索、高德 POI 补足、Open-Meteo 天气、OSRM 路线、预订 5 类工具**，由状态机按阶段确定性调用；实现 RAG 优先、POI 补库、天气 / 路线 / LLM 多级失败回退，未配置外部 Key 也能跑通全链路。
+- 设计 **SSE 流式协议**（`status` / `delta` / `done` / `error`），Python `StreamingResponse` 与 Java `StreamingResponseBody` 行为对齐；解决 Spring Security 异步 dispatch 拒绝、30 秒异步超时、模型只返回整段文本等问题，前端逐段追加并补齐行程、天气、RAG 元数据。
+- 定位并修复**路由切换导致生成中断、消息丢失**问题：将消息、loading、流式内容、阶段状态提升到 Pinia 全局 store，请求生命周期与页面解耦，切页后继续生成并回写原会话。
+- 完成 **Python / Java 两套接口对等实现**，共用同一 API 契约与 SQLite / 向量库；编写 8 条后端测试覆盖意图识别、RAG 检索与 API 冒烟，前端构建与 Maven 打包均通过。
+
+如果简历只能放 4 条，建议保留：**工作流、RAG、流式 + 状态、双后端**，把工具与降级合并进工作流那条。
+
+## 一行项目简介
+
+> 
+> 基于 LangGraph / Spring AI 的旅行规划 Agent，覆盖需求解析、RAG 检索、工具编排、结构化行程生成与 SSE 流式输出，并完成 Python / Java 双后端对等实现。

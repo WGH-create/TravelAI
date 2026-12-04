@@ -1,0 +1,52 @@
+# TravelAI backend - core dependencies
+# NOTE: keep this file ASCII-only so pip can parse it on any Windows code page.
+# Chroma is optional (the app falls back to a built-in vector store).
+# If you want Chroma, install it separately: pip install -r requirements-rag.txt
+
+# Web framework
+fastapi>=0.110,<1.0
+uvicorn[standard]>=0.27.1
+python-multipart>=0.0.9
+pydantic>=2.6,<3
+pydantic-settings>=2.1
+email-validator>=2.1.0
+
+# Database
+sqlalchemy[asyncio]>=2.0.25
+aiosqlite>=0.19.0
+asyncpg>=0.29.0
+alembic>=1.13.1
+
+# Redis (conversation memory; falls back to in-process store when unavailable)
+redis>=5.0.1
+
+# LangChain & LangGraph
+langchain>=0.3.0
+langchain-core>=0.3.0
+langchain-community>=0.3.0
+langgraph>=0.2.0
+
+# LLM
+openai>=1.30.0
+langchain-openai>=0.2.0
+
+# HTTP client
+httpx>=0.26.0
+
+# JWT auth
+python-jose[cryptography]>=3.3.0
+passlib[bcrypt]>=1.7.4
+bcrypt>=4.0.1,<4.1
+
+# Task queue (optional, for production async jobs)
+celery[redis]>=5.3.6
+
+# Utilities
+python-dotenv>=1.0.1
+loguru>=0.7.2
+tiktoken>=0.5.2
+
+# Dev / test
+pytest>=8.0.0
+pytest-asyncio>=0.23.4
+pytest-cov>=4.1.0

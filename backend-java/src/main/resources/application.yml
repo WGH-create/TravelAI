@@ -1,0 +1,38 @@
+server:
+  port: 8080
+  shutdown: graceful
+
+spring:
+  application:
+    name: travelai-java
+  mvc:
+    async:
+      request-timeout: 300s
+  main:
+    banner-mode: "off"
+  jackson:
+    default-property-inclusion: always
+    serialization:
+      write-dates-as-timestamps: false
+  ai:
+    openai:
+      base-url: ${AI_BASE_URL:https://dashscope.aliyuncs.com/compatible-mode/v1}
+      api-key: ${AI_API_KEY:not-configured}
+      chat:
+        options:
+          model: ${AI_MODEL:qwen4-max}
+          temperature: 0.7
+          max-tokens: 2000
+      embedding:
+        options:
+          model: ${EMBEDDING_MODEL:text-embedding-v4}
+
+logging:
+  level:
+    root: INFO
+    com.travelai: INFO
+
+travelai:
+  data-dir: ${TRAVELAI_DATA_DIR:../backend}
+  db-path: ${TRAVELAI_DB_PATH:}
+  vector-dir: ${VECTOR_STORE_PATH:}

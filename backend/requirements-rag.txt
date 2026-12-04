@@ -1,0 +1,10 @@
+# Optional: Chroma vector database for RAG.
+# The application runs without it (built-in JSON vector store fallback).
+#
+# Windows note:
+#   chromadb >= 1.0 ships prebuilt Windows wheels for Python 3.12.
+#   However, the native HNSW index may crash in some Windows environments.
+#   If so, keep VECTOR_STORE_TYPE=simple (default) and skip this file.
+
+chromadb>=1.0
+langchain-chroma>=1.0

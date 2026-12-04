@@ -1,0 +1,113 @@
+# ============================================================
+# TravelAI .gitignore
+# 原则：密钥、运行时数据、用户数据、依赖、构建产物、IDE 配置不入库
+# ============================================================
+
+# ---------- Environment & secrets ----------
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+
+*.local
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.ppk
+id_rsa*
+id_ed25519*
+credentials*
+secrets/
+secret/
+
+# ---------- Local databases / vector store ----------
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+**/vectorstore/
+**/chroma/
+**/chroma.sqlite3
+backend/data/vectorstore/
+data/data/vectorstore/
+dump.rdb
+appendonly.aof
+
+# ---------- User uploads ----------
+uploads/
+**/uploads/
+backend/data/uploads/
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# ---------- Node / frontend ----------
+node_modules/
+dist/
+build/
+.vite/
+.next/
+.nuxt/
+.output/
+.cache/
+.parcel-cache/
+.eslintcache
+
+# ---------- Java / Maven ----------
+backend-java/target/
+target/
+*.class
+*.war
+*.ear
+hs_err_pid*
+replay_pid*
+
+# ---------- Logs ----------
+*.log
+logs/
+**/logs/
+
+# ---------- IDE / OS / temporary files ----------
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.classpath
+.project
+.settings/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.temp
+*.bak
+*.orig
+*.rej
+*.swp
+*.swo
+*~
